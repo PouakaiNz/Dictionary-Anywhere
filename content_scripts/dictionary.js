@@ -21,6 +21,11 @@
         createdDiv = createDiv(info);
     }
 
+    function getRegionForLanguage(lang) {
+        if (lang === 'en-GB') { return 'GB'; }
+        return 'US';
+    }
+
 
     function getSelectionInfo(event) {
         var word;
@@ -108,7 +113,8 @@
         audio.style.display = "none";
 
         var moreInfo =document.createElement("a");
-        moreInfo.href = `https://www.google.com/search?hl=${LANGUAGE}&q=define+${info.word}`;
+        var region = getRegionForLanguage(LANGUAGE);
+        moreInfo.href = `https://www.google.com/search?hl=${LANGUAGE}&q=define+${info.word}&gl=${region}`;
         moreInfo.style = "float: right; text-decoration: none;"
         moreInfo.target = "_blank";
 

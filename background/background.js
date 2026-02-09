@@ -4,9 +4,15 @@ const GOOGLE_SPEECH_URI = 'https://www.google.com/speech-api/v1/synthesize',
         enabled: true
     };
 
+function getRegionForLanguage(lang) {
+    if (lang === 'en-GB') { return 'GB'; }
+    return 'US';
+}
+
 browser.runtime.onMessage.addListener((request, sender, sendResponse) => {
-    const { word, lang } = request, 
-        url = `https://www.google.com/search?hl=${lang}&q=define+${word}&gl=US`;
+    const { word, lang } = request,
+        region = getRegionForLanguage(lang),
+        url = `https://www.google.com/search?hl=${lang}&q=define+${word}&gl=${region}`;
     
     fetch(url, { 
             method: 'GET'
